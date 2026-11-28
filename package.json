@@ -1,6 +1,6 @@
 {
   "id": "org.mass4.turian.audio.studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "Audio Mixer Studio",
   "description": "Studio editor panel for controlling and metering audio during Play.",
   "author": "MASS4",
