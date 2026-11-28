@@ -33,7 +33,7 @@ public sealed class AudioMixerPanel(Func<IAudioMixerService?> current) : IPanel
             if (mixer.Snapshots.Count > 0)
             {
                 Line(gui, "Snapshot transition (seconds)");
-                gui.Slider(ref transition, 0, 5, width: 260, showValue: true, id: "audio/snapshot/duration");
+                gui.Slider(ref transition, 0, 5, showValue: true, id: "audio/snapshot/duration").Width(260);
                 foreach (var snapshot in mixer.Snapshots)
                 {
                     if (Button(gui, snapshot, "audio/snapshot/" + snapshot))
@@ -52,15 +52,22 @@ public sealed class AudioMixerPanel(Func<IAudioMixerService?> current) : IPanel
         Line(gui, bus);
         using (gui.Node().Direction(Axis.Horizontal).Gap(8).Height(30).Enter())
         {
-            var original = controls.Volume <= 0 ? -80 : 20 * MathF.Log10(controls.Volume);
-            var db = original;
-            gui.Slider(ref db, -80, 20 * MathF.Log10(16), width: 260, id: "audio/gain/" + bus);
-            if (db != original) { Accepted(mixer.SetBusVolume(bus, db <= -80 ? 0 : MathF.Pow(10, db / 20))); }
+            var db = controls.Volume <= 0 ? -80 : 20 * MathF.Log10(controls.Volume);
+            if (gui.Slider(ref db, -80, 20 * MathF.Log10(16), id: "audio/gain/" + bus).Width(260).Changed)
+            {
+                Accepted(mixer.SetBusVolume(bus, db <= -80 ? 0 : MathF.Pow(10, db / 20)));
+            }
             Line(gui, db <= -80 ? "Silence" : db.ToString("0.0", CultureInfo.InvariantCulture) + " dB", 80);
-            var mute = gui.Checkbox(controls.Mute, "Mute", id: "audio/mute/" + bus);
-            var solo = gui.Checkbox(controls.Solo, "Solo", id: "audio/solo/" + bus);
-            if (mute != controls.Mute) { Accepted(mixer.SetBusMute(bus, mute)); }
-            if (solo != controls.Solo) { Accepted(mixer.SetBusSolo(bus, solo)); }
+            var mute = controls.Mute;
+            var solo = controls.Solo;
+            if (gui.Checkbox(ref mute, "Mute", id: "audio/mute/" + bus).Changed)
+            {
+                Accepted(mixer.SetBusMute(bus, mute));
+            }
+            if (gui.Checkbox(ref solo, "Solo", id: "audio/solo/" + bus).Changed)
+            {
+                Accepted(mixer.SetBusSolo(bus, solo));
+            }
         }
         var meter = mixer.GetMeter(bus);
         Meter(gui, "L", meter.LeftPeak, meter.LeftRms, "audio/meter/left/" + bus);

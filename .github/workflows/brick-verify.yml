@@ -7,5 +7,5 @@ jobs:
     with:
       twin: false
       precast: false
-      source-test-dependency: '{"repository":"MASS4ORG/org.mass4.turian.audio","ref":"v1.0.0","path":"org.mass4.turian.audio"}'
+      source-test-dependency: '{"repository":"MASS4ORG/org.mass4.turian.audio","ref":"v1.1.0","path":"org.mass4.turian.audio"}'
       source-tests: Brick~/Tests/Turian.Audio.Studio.Tests/Turian.Audio.Studio.Tests.csproj

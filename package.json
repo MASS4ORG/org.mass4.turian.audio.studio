@@ -9,7 +9,7 @@
   "categories": ["turian:editor"],
   "keywords": ["audio", "mixer", "studio"],
   "dependencies": {
-    "org.mass4.turian.audio": "^1.0.0"
+    "org.mass4.turian.audio": "^1.1.0"
   },
   "roles": {
     "source": "Brick~/Source",

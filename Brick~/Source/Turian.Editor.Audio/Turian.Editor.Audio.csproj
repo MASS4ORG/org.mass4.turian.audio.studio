@@ -11,7 +11,7 @@
     <ProjectReference Include="$(TurianDir)Gaya/Gaya.Sdk/Gaya.Sdk.csproj" />
     <ProjectReference Include="$(BrickDir)../org.mass4.turian.audio/Brick~/Source/Turian.Audio/Turian.Audio.csproj" />
     <ProjectReference Include="$(GuinevereLocalPath)/Guinevere.Excalibur/Guinevere.Excalibur.csproj" Condition="'$(GuinevereLocalPath)' != ''" />
-    <PackageReference Include="MASS4.Guinevere.Excalibur" Version="6.*" Condition="'$(GuinevereLocalPath)' == ''" />
+    <PackageReference Include="MASS4.Guinevere.Excalibur" Version="[7.0.0]" Condition="'$(GuinevereLocalPath)' == ''" />
     <Compile Include="../../../Editor/**/*.cs" />
   </ItemGroup>
   <Target Name="PrecastEditorAssemblies" AfterTargets="Build">
