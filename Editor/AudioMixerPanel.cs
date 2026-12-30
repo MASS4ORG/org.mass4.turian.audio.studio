@@ -99,7 +99,7 @@ public sealed class AudioMixerPanel(Func<IAudioMixerService?> current) : IPanel
     static void Line(Gui gui, string text, float width = -1)
     {
         var theme = ThemeTokens.Current;
-        using (gui.Node(width, 24).Enter()) { gui.DrawText(text, theme.Text(14), theme.Ink); }
+        using (gui.Node(width, 24).Enter()) { gui.DrawText(text, theme.FontSizeSubtitle, theme.Ink); }
     }
 
     static bool Button(Gui gui, string text, string id)
@@ -108,7 +108,7 @@ public sealed class AudioMixerPanel(Func<IAudioMixerService?> current) : IPanel
         {
             var theme = ThemeTokens.Current;
             gui.DrawBackgroundRect(gui.GetInteractable().OnHover() ? theme.Hover : theme.Field, 3);
-            gui.DrawText(text, theme.Text(14), theme.Ink);
+            gui.DrawText(text, theme.FontSizeSubtitle, theme.Ink);
             return gui.Pass == Pass.Pass2Render && gui.GetInteractable().OnClick();
         }
     }
